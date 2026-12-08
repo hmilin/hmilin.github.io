@@ -1,25 +1,161 @@
 .postContainer {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 48px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
   margin: 24px 40px;
 }
 
-@media (max-width: 1500px) {
-  .postContainer {
-    width: auto;
-    grid-template-columns: repeat(3, 1fr);
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 40px 32px;
+}
+
+.filter,
+.selectedFilter {
+  min-width: 122px;
+  padding: 10px 20px;
+  border: 1px solid #d5d1ca;
+  border-radius: 999px;
+  color: #5f5b55;
+  text-align: center;
+  font-size: 17px;
+  background: #fff;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.homeSections {
+  display: grid;
+  gap: 48px;
+  margin: 32px 40px 40px;
+}
+
+.homeCard {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  min-height: 196px;
+  padding: 28px 42px 30px;
+  padding-right: 42%;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #fff0bc;
+  color: #171717;
+  text-decoration: none;
+
+  &::before,
+  &::after {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    content: "";
+  }
+
+  &::before {
+    bottom: 0;
+    left: 0;
+    width: 52%;
+    height: 160%;
+    border-bottom-right-radius: 50% 100%;
+    background: linear-gradient(115deg, #ffe68b, #fdedae 68%);
+  }
+
+  &::after {
+    inset: 0;
+    background: right bottom / min(var(--art-width), 40%) auto no-repeat var(--art);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #896a13;
+    outline-offset: 4px;
+  }
+
+  h1,
+  h2 {
+    margin: 0;
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  p {
+    margin: 30px 0 0;
+    color: #494437;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.5;
   }
 }
 
-@media (max-width: 1280px) {
+.introCard {
+  --art: url("/home/intro.png");
+  --art-width: 406px;
+}
+
+.portfolioCard {
+  --art: url("/home/portfolio.png");
+  --art-width: 490px;
+  padding-top: 38px;
+}
+
+.notesCard {
+  --art: url("/home/notes.png");
+  --art-width: 474px;
+  padding-top: 38px;
+}
+
+.selectedFilter {
+  border-color: transparent;
+  background: #fff0b8;
+  box-shadow: 0 2px 8px #0002;
+}
+
+@media (max-width: 1100px) {
   .postContainer {
-    width: auto;
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 768px) {
+  .homeSections {
+    gap: 20px;
+    margin: 24px;
+  }
+
+  .homeCard {
+    min-height: 144px;
+    padding: 20px 47% 24px 20px;
+    border-radius: 22px;
+
+    &::after {
+      background-size: min(var(--art-width), 47%) auto;
+    }
+
+    h1,
+    h2 {
+      font-size: 28px;
+    }
+
+    p {
+      margin-top: 12px;
+      font-size: 16px;
+    }
+  }
+
+  .filters {
+    gap: 8px;
+    margin: 0 24px 24px;
+  }
+
+  .filter,
+  .selectedFilter {
+    min-width: auto;
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
   .postContainer {
     width: auto;
     grid-template-columns: repeat(1, 1fr);

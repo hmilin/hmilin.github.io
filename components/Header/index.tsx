@@ -5,12 +5,13 @@ import classNames from "classnames";
 import HouseSvg from "../Icons/house.svg";
 import BoxSvg from "../Icons/box.svg";
 import LibrarySvg from "../Icons/library_books.svg";
-import ToolSvg from "../Icons/build_circle.svg";
 import UserSvg from "../Icons/face.svg";
 import SearchSvg from "../Icons/search.svg";
 import MenuSvg from "../Icons/menu.svg";
 import CloseSvg from "../Icons/close.svg";
-import StrategySvg from "../Icons/strategy.svg";
+import AutoStoriesSvg from "../Icons/auto_stories.svg";
+import DeviceHubSvg from "../Icons/device_hub.svg"
+import BookSvg from "../Icons/book.svg"
 
 import styles from "./index.module.css";
 import { usePathname } from "next/navigation";
@@ -23,24 +24,19 @@ const menus = [
     icon: <HouseSvg />,
   },
   {
-    link: "/category/native",
-    title: "原生基础",
-    icon: <BoxSvg />,
+    link: "/portfolio",
+    title: "作品集",
+    icon: <DeviceHubSvg />,
   },
+  // {
+  //   link: "/notes/product",
+  //   title: "产品笔记",
+  //   icon: <AutoStoriesSvg />,
+  // },
   {
-    link: "/category/framework",
-    title: "框架相关",
-    icon: <LibrarySvg />,
-  },
-  {
-    link: "/category/tool",
-    title: "工具使用",
-    icon: <ToolSvg />,
-  },
-  {
-    link: "/category/performance",
-    title: "性能提升",
-    icon: <StrategySvg />,
+    link: "/notes/frontend",
+    title: "前端笔记",
+    icon: <BookSvg />,
   },
   {
     link: "/about",
@@ -75,7 +71,12 @@ const Header: NextPage<{}> = () => {
           <Link
             key={title}
             href={link}
-            className={link === pathname ? styles.active : ""}
+            className={
+              link === pathname ||
+              (link === "/notes/frontend" && pathname.startsWith("/category/"))
+                ? styles.active
+                : ""
+            }
             scroll
             onClick={() => setopen(false)}
           >
